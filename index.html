@@ -1,0 +1,169 @@
+<div style="width:100%; height:2000px; overflow:hidden;">
+  <!DOCTYPE html>
+  <html>
+  <head>
+  <!-- Importar tipograf�a Comfortaa -->
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Comfortaa', Arial, sans-serif;
+      font-weight: 500;
+      color: #333;
+      margin:0;
+      padding:0;
+    }
+
+    .contenedor {
+      max-width: 420px;
+      margin: auto;
+      padding: 25px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      border: 1px solid #eee;
+    }
+
+    h3 {
+      font-size: 22px;
+      font-weight: 600;
+      text-align: center;
+      margin-top: 0;
+    }
+
+    label {
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    select {
+      font-family: 'Comfortaa', Arial;
+      font-size: 15px;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #bbb;
+      margin-top: 5px;
+      width: 100%;
+    }
+
+    #btnPagar {
+      font-family: 'Comfortaa', Arial;
+      font-size: 16px;
+      padding: 10px 16px;
+      border: none;
+      background-color: #ff7b00;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    #btnPagar:hover {
+      background-color: #e86f00;
+    }
+
+    #mensaje {
+      margin-top: 15px;
+      font-size: 16px;
+    }
+  </style>
+  </head>
+  <body>
+    <div class="contenedor">
+      <h3>Selecciona el Jard�n y la Sala para que te brindemos el link de Mercado Pago personalizado:</h3>
+
+      <label>Jard�n:</label>
+      <select id="colegio" onchange="actualizarSalas()">
+        <option value="">Seleccionar...</option>
+        <option value="jardin1">Jard�n Arco Iris</option>
+        <option value="jardin2">Jard�n Manitos Creativas</option>
+        <option value="jardin3">Jard�n Sue�os de Colores</option>
+        <option value="jardin4">Jard�n Peque�os Exploradores</option>
+        <option value="jardin5">Jard�n Mundo M�gico</option>
+        <option value="jardin6">Jard�n Solcito</option>
+        <option value="jardin7">Jard�n Estrellitas Felices</option>
+        <option value="jardin8">Jard�n Rayito de Luz</option>
+        <option value="jardin9">Jard�n Semillitas</option>
+        <option value="jardin10">Jard�n Huellitas</option>
+      </select>
+
+      <br><br>
+
+      <label>Sala:</label>
+      <select id="sala" onchange="mostrarMensaje()">
+        <option value="">Seleccion� un jard�n primero</option>
+      </select>
+
+      <p id="mensaje"></p>
+
+      <button id="btnPagar" onclick="irAPago()" style="display:none;">Ir a pagar</button>
+    </div>
+
+    <script>
+      const links = {
+        jardin1: { sala1:"#", sala2:"#", sala3:"#"},
+        jardin2: { sala1:"#", sala2:"#", sala3:"#"},
+        jardin3: { sala1:"#", sala2:"#", sala3:"#"},
+        jardin4: { sala1:"#", sala2:"#", sala3:"#"},
+        jardin5: { sala1:"#", sala2:"#", sala3:"#"},
+        jardin6: { sala1:"#", sala2:"#", sala3:"#"},
+        jardin7: { sala1:"#", sala2:"#", sala3:"#"},
+        jardin8: { sala1:"#", sala2:"#", sala3:"#"},
+        jardin9: { sala1:"#", sala2:"#", sala3:"#"},
+        jardin10:{ sala1:"#", sala2:"#", sala3:"#"}
+      };
+
+      function actualizarSalas() {
+        const colegio = document.getElementById("colegio").value;
+        const salaSel = document.getElementById("sala");
+        salaSel.innerHTML = "";
+        document.getElementById("mensaje").innerHTML = "";
+        document.getElementById("btnPagar").style.display = "none";
+
+        if (!colegio) {
+          salaSel.innerHTML = "<option value=''>Seleccion� un jard�n primero</option>";
+          return;
+        }
+
+        salaSel.innerHTML = `
+          <option value="">Seleccionar...</option>
+          <option value="sala1">Sala Pececitos</option>
+          <option value="sala2">Sala Mariposas</option>
+          <option value="sala3">Sala Arcoiris</option>
+        `;
+      }
+
+      function mostrarMensaje() {
+        const colegio = document.getElementById("colegio");
+        const sala = document.getElementById("sala");
+        const mensaje = document.getElementById("mensaje");
+        const btn = document.getElementById("btnPagar");
+
+        if (!colegio.value || !sala.value) {
+          mensaje.innerHTML = "";
+          btn.style.display = "none";
+          return;
+        }
+
+        mensaje.innerHTML =
+          `Ud. est� pagando el material para el <b>${colegio.options[colegio.selectedIndex].text}</b> � Sala <b>${sala.options[sala.selectedIndex].text}</b>.`;
+
+        btn.style.display = "inline-block";
+      }
+
+      function irAPago() {
+        const colegio = document.getElementById("colegio").value;
+        const sala = document.getElementById("sala").value;
+
+        if (!colegio || !sala) {
+          alert("Por favor seleccion� el jard�n y la sala.");
+          return;
+        }
+        const url = links[colegio][sala];
+        window.open(url, "_blank");
+      }
+    </script>
+  </body>
+  </html>
+</div>
